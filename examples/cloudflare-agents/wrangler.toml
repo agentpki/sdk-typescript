@@ -1,0 +1,18 @@
+name = "agentpki-cf-agent-example"
+main = "agent.ts"
+compatibility_date = "2026-05-01"
+workers_dev = true
+
+# Durable Object binding — each named instance is its own stateful agent
+[[durable_objects.bindings]]
+name = "ResearchAgent"
+class_name = "ResearchAgent"
+
+# Required when defining a new DO class
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ResearchAgent"]
+
+# In production, store the AgentPKI private key as a Worker Secret:
+#   wrangler secret put AGENTPKI_PRIVATE_KEY
+# and load it via env.AGENTPKI_PRIVATE_KEY inside the Agent.

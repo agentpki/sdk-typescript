@@ -123,7 +123,9 @@ if (result.valid) {
 ## Framework integrations
 
 - **[Vercel AI SDK](./examples/vercel-ai-sdk/)** — drop-in identity for agents built with `ai` + `@ai-sdk/openai`. Three runnable examples (research, commerce, multi-agent).
-- *Mastra, LangChain JS, Cloudflare Agents* — recipes coming next.
+- **[Mastra](./examples/mastra/)** — `@mastra/core` integration. Research + multi-agent examples.
+- **[LangChain JS](./examples/langchain/)** — `@langchain/langgraph` ReAct agents. Research + multi-agent examples.
+- **[Cloudflare Agents SDK](./examples/cloudflare-agents/)** — `agents` package, Durable Object–backed. Stateful agent with signed `/fetch` endpoint.
 
 ## Round-trip sanity check
 
