@@ -1,0 +1,64 @@
+name: release
+
+# Auto-publish to npm when a tag matching v* is pushed.
+#
+# Usage:
+#   git tag v0.1.0-alpha.2
+#   git push --tags
+#
+# Requires repository secret NPM_TOKEN:
+#   1. https://www.npmjs.com/settings/<user-or-org>/tokens
+#   2. Generate token of type "Automation" (skips 2FA for CI)
+#   3. https://github.com/agentpki/sdk-typescript/settings/secrets/actions
+#   4. New repository secret  →  name: NPM_TOKEN  →  value: paste the token
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: read
+  id-token: write   # required for npm provenance attestations
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm check
+
+      - name: Build
+        run: pnpm build
+
+      - name: Round-trip sanity test (21 checks)
+        run: pnpm example
+
+      - name: Verify tag matches package.json version
+        run: |
+          PKG_VERSION=$(node -p "require('./package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "::error::Tag $TAG_VERSION does not match package.json $PKG_VERSION"
+            exit 1
+          fi
+
+      - name: Publish to npm
+        run: pnpm publish --access public --no-git-checks --provenance
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

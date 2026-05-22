@@ -120,6 +120,11 @@ if (result.valid) {
 ### Client
 - `new AgentPKI(opts)` → instance with `.fetch(input, init?)`
 
+## Framework integrations
+
+- **[Vercel AI SDK](./examples/vercel-ai-sdk/)** — drop-in identity for agents built with `ai` + `@ai-sdk/openai`. Three runnable examples (research, commerce, multi-agent).
+- *Mastra, LangChain JS, Cloudflare Agents* — recipes coming next.
+
 ## Round-trip sanity check
 
 ```bash
