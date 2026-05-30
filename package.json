@@ -1,6 +1,6 @@
 {
   "name": "@agentpki/sdk",
-  "version": "0.1.0-alpha.1",
+  "version": "0.2.0-alpha.1",
   "description": "TypeScript SDK for AgentPKI — cryptographic identity for AI agents. PASETO v4 passports, Ed25519 signing, RFC 9421 HTTP Message Signatures.",
   "license": "MIT",
   "type": "module",
